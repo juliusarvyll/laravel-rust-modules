@@ -13,8 +13,8 @@ use crate::events::{
 };
 use crate::manifest::Manifest;
 use crate::support::{
-    self, DEPENDENCY_MARKER, Local, REGISTRY_MARKER, app_package_name, fill, insert_after, installed, remove_lines,
-    resolve, resolve_many, statuses, stub, write,
+    self, DEPENDENCY_MARKER, Local, REGISTRY_MACRO, app_package_name, edit_registry, fill, insert_after, installed,
+    remove_lines, resolve, resolve_many, statuses, stub, write,
 };
 
 /// Prepare the application for modules: the modules folder, statuses file, and registry.
@@ -31,7 +31,7 @@ pub async fn setup(console: &mut Console, config: Section<ModulesConfig>) -> lar
         write(
             Path::new(&config.registry_file),
             &format!(
-                "// `module:make` and `module:delete` keep this list in step with `{}/`.\n{REGISTRY_MARKER}}}\n",
+                "// `module:make` and `module:delete` keep this list in step with `{}/`.\n{REGISTRY_MACRO} {{\n}}\n",
                 config.path
             ),
         )?;
@@ -236,19 +236,16 @@ fn register(module: &Local, config: &ModulesConfig) -> laravel::Result<()> {
             module.path().display()
         ),
     )?;
-    insert_after(
-        Path::new(&config.registry_file),
-        REGISTRY_MARKER,
-        &format!("    {}::{}ServiceProvider,\n", module.crate_name(), module.name),
-    )
+    let provider = format!("{}::{}ServiceProvider", module.crate_name(), module.name);
+    edit_registry(Path::new(&config.registry_file), |providers| providers.push(provider))
 }
 
 fn unregister(module: &Local, config: &ModulesConfig) -> laravel::Result<()> {
     remove_lines(Path::new("Cargo.toml"), &format!("{} = {{ path =", module.crate_name()))?;
-    remove_lines(
-        Path::new(&config.registry_file),
-        &format!("    {}::", module.crate_name()),
-    )
+    let prefix = format!("{}::", module.crate_name());
+    edit_registry(Path::new(&config.registry_file), |providers| {
+        providers.retain(|provider| !provider.starts_with(&prefix));
+    })
 }
 
 /// List the modules.
@@ -499,11 +496,7 @@ pub async fn dump(console: &mut Console, config: Section<ModulesConfig>) -> lara
     });
     fs::write("Cargo.toml", manifest)?;
 
-    let registry = fs::read_to_string(&config.registry_file)?;
-    let registry = drop_module_lines(&registry, |line| {
-        line.starts_with("    ") && line.trim_end().ends_with("ServiceProvider,")
-    });
-    fs::write(&config.registry_file, registry)?;
+    edit_registry(Path::new(&config.registry_file), Vec::clear)?;
 
     for module in modules.iter().rev() {
         register(module, &config)?;

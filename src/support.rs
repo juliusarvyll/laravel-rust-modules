@@ -11,8 +11,8 @@ include!(concat!(env!("OUT_DIR"), "/stubs.rs"));
 
 /// The line in the app's `Cargo.toml` after which `module:make` adds each module's dependency.
 pub const DEPENDENCY_MARKER: &str = "# Modules (managed by `laravel module:make` and `module:delete`)\n";
-/// The line in the registry file after which `module:make` adds each module's provider.
-pub const REGISTRY_MARKER: &str = "laravel_rust_modules::modules! {\n";
+/// The macro call in the registry file that lists each module's provider.
+pub const REGISTRY_MACRO: &str = "laravel_rust_modules::modules!";
 /// The line in a module's `lib.rs` after which generators wire extra registrations.
 pub const REGISTER_MARKER: &str = "    fn register(&self, app: &mut Registrar) {\n";
 
@@ -273,6 +273,33 @@ pub fn wire_file(module: &Local, folder: &str, file: &str, reexport: bool) -> la
     append(&parent.join("mod.rs"), &declaration)
 }
 
+/// Change the providers listed in the registry's `modules!` call, however rustfmt laid it out,
+/// and write the list back one provider per line.
+pub fn edit_registry(path: &Path, edit: impl FnOnce(&mut Vec<String>)) -> laravel::Result<()> {
+    let contents = fs::read_to_string(path)?;
+    let missing = || laravel::Error::msg(format!("`{}` has no `{REGISTRY_MACRO} {{ .. }}` call.", path.display()));
+
+    let start = contents.find(REGISTRY_MACRO).ok_or_else(missing)?;
+    let open = start + contents[start..].find('{').ok_or_else(missing)?;
+    let close = open + contents[open..].find('}').ok_or_else(missing)?;
+
+    let mut providers: Vec<String> = contents[open + 1..close]
+        .split(',')
+        .map(|provider| provider.split_whitespace().collect::<String>())
+        .filter(|provider| !provider.is_empty())
+        .collect();
+    edit(&mut providers);
+    providers.sort();
+    providers.dedup();
+
+    let list: String = providers.iter().map(|provider| format!("    {provider},\n")).collect();
+    fs::write(
+        path,
+        format!("{}{{\n{list}}}{}", &contents[..open], &contents[close + 1..]),
+    )?;
+    Ok(())
+}
+
 /// Add a line to the module provider's `register` method.
 pub fn register_line(module: &Local, line: &str) -> laravel::Result<()> {
     insert_after(
@@ -315,4 +342,48 @@ pub fn migration_name(path: &Path) -> String {
         .and_then(|stem| stem.to_str())
         .unwrap_or_default()
         .to_owned()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::edit_registry;
+
+    fn edited(registry: &str, edit: impl FnOnce(&mut Vec<String>)) -> String {
+        let path = std::env::temp_dir().join(format!("registry-{}-{}.rs", std::process::id(), registry.len()));
+        std::fs::write(&path, registry).unwrap();
+        edit_registry(&path, edit).unwrap();
+        let result = std::fs::read_to_string(&path).unwrap();
+        std::fs::remove_file(path).unwrap();
+        result
+    }
+
+    #[test]
+    fn the_registry_is_edited_however_rustfmt_laid_it_out() {
+        let expected = "// list\nlaravel_rust_modules::modules! {\n    blog::BlogServiceProvider,\n}\n";
+        let add = |providers: &mut Vec<String>| providers.push("blog::BlogServiceProvider".to_owned());
+
+        assert_eq!(edited("// list\nlaravel_rust_modules::modules! {}\n", add), expected);
+        assert_eq!(edited("// list\nlaravel_rust_modules::modules! {\n}\n", add), expected);
+        assert_eq!(
+            edited(
+                "// list\nlaravel_rust_modules::modules! { blog::BlogServiceProvider }\n",
+                add
+            ),
+            expected
+        );
+    }
+
+    #[test]
+    fn providers_are_removed_from_the_registry() {
+        let registry =
+            "laravel_rust_modules::modules! {\n    blog::BlogServiceProvider,\n    shop::ShopServiceProvider,\n}\n";
+        let result = edited(registry, |providers| {
+            providers.retain(|provider| !provider.starts_with("blog::"))
+        });
+
+        assert_eq!(
+            result,
+            "laravel_rust_modules::modules! {\n    shop::ShopServiceProvider,\n}\n"
+        );
+    }
 }
