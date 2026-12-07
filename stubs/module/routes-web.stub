@@ -1,0 +1,9 @@
+use laravel::prelude::*;
+
+use crate::http::handlers::home;
+
+pub fn web(route: &mut Router) {
+    route.prefix("/$KEBAB_NAME$").group(|route| {
+        route.get("/", home::show);
+    });
+}

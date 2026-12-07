@@ -1,0 +1,10 @@
+use laravel::container::singleton;
+
+/// Resolve with `Inject<$CLASS$>`.
+#[derive(Debug, Clone, Default)]
+pub struct $CLASS$;
+
+#[singleton]
+async fn $FUNCTION$() -> laravel::Result<$CLASS$> {
+    Ok($CLASS$)
+}

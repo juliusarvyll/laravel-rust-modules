@@ -1,0 +1,6 @@
+use laravel::db::seeder;
+
+#[seeder]
+pub async fn $FUNCTION$() -> laravel::Result<()> {
+    Ok(())
+}

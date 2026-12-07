@@ -1,0 +1,25 @@
+use laravel::event::{Event, listener};
+use laravel::model::{Created, Deleted, Updated};
+
+use crate::models::$MODEL$;
+
+#[listener]
+pub async fn $MODEL_SNAKE$_created(event: Event<Created<$MODEL$>>) -> laravel::Result<()> {
+    let _ = event;
+
+    Ok(())
+}
+
+#[listener]
+pub async fn $MODEL_SNAKE$_updated(event: Event<Updated<$MODEL$>>) -> laravel::Result<()> {
+    let _ = event;
+
+    Ok(())
+}
+
+#[listener]
+pub async fn $MODEL_SNAKE$_deleted(event: Event<Deleted<$MODEL$>>) -> laravel::Result<()> {
+    let _ = event;
+
+    Ok(())
+}

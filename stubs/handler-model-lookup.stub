@@ -1,0 +1,49 @@
+use laravel::inertia::{self, Page, props};
+use laravel::model::{create, update};
+use laravel::prelude::*;
+
+use crate::http::requests::$MODEL$Request;
+use crate::models::$MODEL$;
+
+// The route's `{$PARAM$}` parameter isn't named after `$MODEL$`, so each action finds the record by id.
+
+pub async fn index() -> laravel::Result<Page> {
+    let $PARAMS$ = $MODEL$::all().await?;
+
+    Ok(inertia::render("$STUDLY_NAME$::$CLASS$/Index", props! { $PARAMS$ }))
+}
+
+pub async fn create() -> Page {
+    inertia::render("$STUDLY_NAME$::$CLASS$/Create", props! {})
+}
+
+pub async fn store(Valid(input): Valid<$MODEL$Request>) -> laravel::Result<Redirect> {
+    let $PARAM$ = create!($MODEL$ { ..input }).await?;
+
+    Ok(redirect!(show, $PARAM$.id))
+}
+
+pub async fn show(Params(id): Params<u64>) -> laravel::Result<Page> {
+    let $PARAM$ = $MODEL$::find_or_fail(id).await?;
+
+    Ok(inertia::render("$STUDLY_NAME$::$CLASS$/Show", props! { $PARAM$ }))
+}
+
+pub async fn edit(Params(id): Params<u64>) -> laravel::Result<Page> {
+    let $PARAM$ = $MODEL$::find_or_fail(id).await?;
+
+    Ok(inertia::render("$STUDLY_NAME$::$CLASS$/Edit", props! { $PARAM$ }))
+}
+
+pub async fn update(Params(id): Params<u64>, Valid(input): Valid<$MODEL$Request>) -> laravel::Result<Redirect> {
+    let mut $PARAM$ = $MODEL$::find_or_fail(id).await?;
+    update!($PARAM$ { ..input }).await?;
+
+    Ok(redirect!(show, id))
+}
+
+pub async fn destroy(Params(id): Params<u64>) -> laravel::Result<Redirect> {
+    $MODEL$::find_or_fail(id).await?.delete().await?;
+
+    Ok(redirect!(index))
+}

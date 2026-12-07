@@ -1,0 +1,14 @@
+use laravel::notification;
+
+use $USER_PATH$;
+
+pub struct $CLASS$ {
+    pub message: String,
+}
+
+#[notification]
+impl $CLASS$ {
+    fn sms(&self, _user: &$USER_NAME$) -> String {
+        self.message.clone()
+    }
+}

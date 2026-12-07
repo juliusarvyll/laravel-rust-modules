@@ -1,0 +1,15 @@
+use laravel::prelude::*;
+
+use crate::http::handlers::{home, info};
+
+pub fn web(route: &mut Router) {
+    route.prefix("/$KEBAB_NAME$").group(|route| {
+        route.get("/", home::show);
+    });
+}
+
+pub fn api(route: &mut Router) {
+    route.prefix("/$KEBAB_NAME$").group(|route| {
+        route.get("/", info::show);
+    });
+}

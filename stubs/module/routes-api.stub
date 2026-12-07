@@ -1,0 +1,9 @@
+use laravel::prelude::*;
+
+use crate::http::handlers::info;
+
+pub fn api(route: &mut Router) {
+    route.prefix("/$KEBAB_NAME$").group(|route| {
+        route.get("/", info::show);
+    });
+}

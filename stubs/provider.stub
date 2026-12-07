@@ -1,0 +1,11 @@
+use laravel::container::Registrar;
+use laravel::foundation::ServiceProvider;
+
+/// Registered from the module's main provider.
+pub struct $CLASS$;
+
+impl ServiceProvider for $CLASS$ {
+    fn register(&self, app: &mut Registrar) {
+        let _ = app;
+    }
+}

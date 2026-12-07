@@ -1,0 +1,6 @@
+use laravel::http::{Next, Request, Response, middleware};
+
+#[middleware]
+pub async fn $FUNCTION$(request: Request, next: Next) -> laravel::Result<Response> {
+    Ok(next.run(request).await)
+}

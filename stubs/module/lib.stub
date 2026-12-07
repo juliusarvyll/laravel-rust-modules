@@ -1,0 +1,25 @@
+$MODS$
+use laravel::config::{Config, Env};
+use laravel::container::Registrar;
+use laravel::foundation::ServiceProvider;
+
+/// The module's name, as `modules_statuses.json` and the `module:*` commands spell it.
+pub const NAME: &str = "$STUDLY_NAME$";
+pub const MANIFEST: &str = include_str!("../module.json");
+
+laravel::db::migrations!(fn migrations = "database/migrations");
+
+pub struct $STUDLY_NAME$ServiceProvider;
+
+impl ServiceProvider for $STUDLY_NAME$ServiceProvider {
+    fn config(&self, config: &mut Config, env: &Env) {
+        config.discover(env!("CARGO_CRATE_NAME"), env);
+    }
+
+    fn register(&self, app: &mut Registrar) {
+$ROUTES$        app.migrations().add(migrations());
+        app.views().namespace("$LOWER_NAME$", laravel::embed!("resources/views"));
+        app.routing().assets("$LOWER_NAME$", laravel::embed!("public"));
+        app.discover(env!("CARGO_CRATE_NAME"));
+    }
+}

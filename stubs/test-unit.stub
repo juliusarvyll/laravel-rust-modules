@@ -1,0 +1,4 @@
+#[laravel::test]
+fn $FUNCTION$() {
+    assert_eq!("$STUDLY_NAME$".to_lowercase(), "$LOWER_NAME$");
+}

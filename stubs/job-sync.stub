@@ -1,0 +1,10 @@
+/// Runs where it's called, without the queue.
+pub struct $CLASS$ {
+    pub id: u64,
+}
+
+impl $CLASS$ {
+    pub async fn handle(self) -> laravel::Result<()> {
+        Ok(())
+    }
+}

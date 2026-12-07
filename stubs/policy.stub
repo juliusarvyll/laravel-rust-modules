@@ -1,0 +1,25 @@
+use laravel::auth::policy;
+
+use crate::models::$MODEL$;
+use $USER_PATH$;
+
+pub struct $CLASS$;
+
+#[policy]
+impl $CLASS$ {
+    pub fn view(_user: &$USER_NAME$, _$MODEL_SNAKE$: &$MODEL$) -> bool {
+        false
+    }
+
+    pub fn create(_user: &$USER_NAME$) -> bool {
+        false
+    }
+
+    pub fn update(_user: &$USER_NAME$, _$MODEL_SNAKE$: &$MODEL$) -> bool {
+        false
+    }
+
+    pub fn delete(_user: &$USER_NAME$, _$MODEL_SNAKE$: &$MODEL$) -> bool {
+        false
+    }
+}

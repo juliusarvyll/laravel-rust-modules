@@ -1,0 +1,15 @@
+use serde::Serialize;
+
+use crate::models::$MODEL$;
+
+#[derive(Debug, Serialize)]
+pub struct $CLASS$ {
+    pub id: u64,
+}
+
+impl From<$MODEL$> for $CLASS$ {
+    fn from($MODEL_SNAKE$: $MODEL$) -> Self {
+        Self { id: $MODEL_SNAKE$.id }
+    }
+}
+$COLLECTION$

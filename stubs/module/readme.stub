@@ -1,0 +1,16 @@
+# $STUDLY_NAME$ module
+
+| What | Where |
+| --- | --- |
+| Service provider | `src/lib.rs` |
+| Routes | `src/routes.rs`, served under `/$KEBAB_NAME$` (and `/api/$KEBAB_NAME$`) |
+| Handlers | `src/http/handlers/` |
+| Models | `src/models/` |
+| Migrations | `database/migrations/` |
+| Seeders | `database/seeders/` (`laravel module:seed $STUDLY_NAME$`) |
+| Inertia pages | `resources/js/pages/`, rendered as `"$STUDLY_NAME$::<Page>"` |
+| Views | `resources/views/`, rendered as `"$LOWER_NAME$::<view>"` |
+| Assets | `public/`, served at `/vendor/$LOWER_NAME$/<file>` |
+| Tests | `tests/` (`cargo test -p $CRATE_NAME$`) |
+
+Generate code with `laravel module:make-<kind> <Name> $STUDLY_NAME$`; see `laravel list module`.

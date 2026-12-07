@@ -1,0 +1,12 @@
+use laravel::validation::{Field, RuleError, ValidationRule};
+
+pub struct $CLASS$;
+
+impl ValidationRule for $CLASS$ {
+    async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
+        match field.value.and_then(|value| value.as_str()) {
+            Some(value) if !value.trim().is_empty() => Ok(()),
+            _ => Err(field.reject("The :attribute field is invalid.")),
+        }
+    }
+$IMPLICIT$}

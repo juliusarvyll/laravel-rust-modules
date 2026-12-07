@@ -1,0 +1,10 @@
+use laravel::event::{Event, listener};
+
+use crate::events::$EVENT$;
+
+#[listener$QUEUED$]
+pub async fn $FUNCTION$(event: Event<$EVENT$>) -> laravel::Result<()> {
+    let _ = event;
+
+    Ok(())
+}

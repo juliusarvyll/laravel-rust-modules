@@ -1,0 +1,9 @@
+use laravel::db::Builder;
+
+use crate::models::$MODEL$;
+
+impl $MODEL$ {
+    pub fn $FUNCTION$(query: Builder<$MODEL$>) -> Builder<$MODEL$> {
+        query
+    }
+}

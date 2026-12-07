@@ -1,0 +1,16 @@
+[package]
+name = "$CRATE_NAME$"
+version = "0.1.0"
+edition = "2024"
+description = "The $STUDLY_NAME$ module."
+authors = [$AUTHORS$]
+publish = false
+
+[dependencies]
+laravel-rust.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+$APP_NAME$ = { path = "$APP_PATH$" }

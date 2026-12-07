@@ -1,0 +1,4 @@
+
+    fn implicit(&self) -> bool {
+        true
+    }

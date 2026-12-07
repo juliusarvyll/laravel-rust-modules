@@ -1,0 +1,13 @@
+use laravel::queue::{Queueable, job};
+
+#[derive(Queueable)]
+pub struct $CLASS$ {
+    pub id: u64,
+}
+
+#[job]
+impl $CLASS$ {
+    async fn handle(self) -> laravel::Result<()> {
+        Ok(())
+    }
+}

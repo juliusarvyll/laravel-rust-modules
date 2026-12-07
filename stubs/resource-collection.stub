@@ -1,0 +1,6 @@
+
+impl $CLASS$ {
+    pub fn collection($PLURAL_MODEL_SNAKE$: Vec<$MODEL$>) -> Vec<Self> {
+        $PLURAL_MODEL_SNAKE$.into_iter().map(Self::from).collect()
+    }
+}

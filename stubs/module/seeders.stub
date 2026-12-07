@@ -1,0 +1,7 @@
+use laravel::db::seeder;
+
+/// Seed the $STUDLY_NAME$ module. The application's default seeder runs it.
+#[seeder]
+pub async fn $CRATE_NAME$() -> laravel::Result<()> {
+    Ok(())
+}

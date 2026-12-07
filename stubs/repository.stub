@@ -1,0 +1,13 @@
+use crate::models::$MODEL$;
+
+pub struct $CLASS$;
+
+impl $CLASS$ {
+    pub async fn all() -> laravel::Result<Vec<$MODEL$>> {
+        $MODEL$::all().await
+    }
+
+    pub async fn find(id: u64) -> laravel::Result<$MODEL$> {
+        $MODEL$::find_or_fail(id).await
+    }
+}

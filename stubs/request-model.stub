@@ -1,0 +1,6 @@
+use crate::models::$MODEL$;
+
+#[laravel::input(fills = $MODEL$)]
+#[validate(authenticated)]
+pub struct $CLASS$ {
+$REQUEST_FIELDS$}

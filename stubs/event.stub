@@ -1,0 +1,7 @@
+use laravel::event::Event;
+use laravel::queue::Queueable;
+
+#[derive(Debug, Clone, Event, Queueable)]
+pub struct $CLASS$ {
+    pub id: u64,
+}

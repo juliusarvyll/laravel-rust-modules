@@ -1,0 +1,8 @@
+use laravel::db;
+use serde::{Deserialize, Serialize};
+
+/// Stored as JSON in a `json` column.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, db::Json)]
+pub struct $CLASS$ {
+    pub value: String,
+}

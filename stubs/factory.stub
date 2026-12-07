@@ -1,0 +1,9 @@
+
+#[laravel::model::factory($MODEL$)]
+pub struct $MODEL$Factory;
+
+impl $MODEL$Factory {
+    fn definition(_fake: &mut laravel::model::Faker) -> impl laravel::model::IntoCreate<$MODEL$> {
+        laravel::model::create!($MODEL$ {})
+    }
+}

@@ -1,0 +1,6 @@
+use laravel::errors::Status;
+
+#[derive(Debug, thiserror::Error, Status)]
+#[error("$MESSAGE$")]
+#[status(422)]
+pub struct $CLASS$;

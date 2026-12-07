@@ -1,0 +1,6 @@
+use laravel::queue::{Next, middleware};
+
+#[middleware]
+pub async fn $FUNCTION$(next: Next) -> laravel::Result<()> {
+    next.run().await
+}

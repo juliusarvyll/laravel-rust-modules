@@ -1,0 +1,5 @@
+pub trait $CLASS$ {
+    fn describe(&self) -> String {
+        String::from("$CLASS$")
+    }
+}

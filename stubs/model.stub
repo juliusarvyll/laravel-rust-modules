@@ -1,0 +1,18 @@
+use laravel::model::{Faker, IntoCreate, create, factory, model};
+use laravel::time::Timestamp;
+
+#[model]
+pub struct $CLASS$ {
+    pub id: u64,
+$FIELDS$    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
+}
+
+#[factory($CLASS$)]
+pub struct $CLASS$Factory;
+
+impl $CLASS$Factory {
+    fn definition($FAKE$: &mut Faker) -> impl IntoCreate<$CLASS$> {
+        create!($CLASS$ {$FACTORY_FIELDS$})
+    }
+}

@@ -1,0 +1,9 @@
+use laravel::console::{Console, command};
+
+/// $DESCRIPTION$
+#[command("$COMMAND_NAME$")]
+pub async fn $FUNCTION$(console: &mut Console) -> laravel::Result<()> {
+    console.info("`$COMMAND_NAME$` ran.");
+
+    Ok(())
+}

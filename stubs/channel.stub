@@ -1,0 +1,12 @@
+use laravel::broadcast::Channels;
+use laravel::prelude::*;
+
+/// Call from the application's `src/routes/channels.rs`: `$CRATE_NAME$::channels::$FUNCTION$(channel);`
+pub fn $FUNCTION$(channel: &mut Channels) {
+    channel.private("$LOWER_NAME$.{id}", authorize_$FUNCTION$);
+}
+
+async fn authorize_$FUNCTION$(Params(id): Params<i64>) -> bool {
+    let _ = id;
+    false
+}

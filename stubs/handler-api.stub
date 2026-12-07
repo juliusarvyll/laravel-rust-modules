@@ -1,0 +1,24 @@
+use laravel::http::NoContent;
+use laravel::prelude::*;
+use serde_json::{Value, json};
+
+pub async fn index() -> Json<Value> {
+    Json(json!([]))
+}
+
+pub async fn store() -> Json<Value> {
+    Json(json!({}))
+}
+
+pub async fn show(Params(id): Params<u64>) -> Json<Value> {
+    Json(json!({ "id": id }))
+}
+
+pub async fn update(Params(id): Params<u64>) -> Json<Value> {
+    Json(json!({ "id": id }))
+}
+
+pub async fn destroy(Params(id): Params<u64>) -> NoContent {
+    let _ = id;
+    NoContent
+}

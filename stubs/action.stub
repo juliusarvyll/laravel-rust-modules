@@ -1,0 +1,7 @@
+pub struct $CLASS$;
+
+impl $CLASS$ {
+    pub async fn handle(&self) -> laravel::Result<()> {
+        Ok(())
+    }
+}
